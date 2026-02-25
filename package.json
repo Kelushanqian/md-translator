@@ -1,0 +1,66 @@
+{
+  "name": "md-translator",
+  "displayName": "md-translator",
+  "description": "翻译选中的英文文本",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "md-translator.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "mdTranslator.translate",
+        "title": "翻译选中文本"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "mdTranslator.translate",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t"
+      }
+    ],
+    "configuration": {
+      "title": "MD Translator",
+      "properties": {
+        "mdTranslator.baiduAppId": {
+          "type": "string",
+          "default": "",
+          "description": "百度翻译 APP ID"
+        },
+        "mdTranslator.baiduSecretKey": {
+          "type": "string",
+          "default": "",
+          "description": "百度翻译密钥"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.54.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
